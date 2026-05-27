@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คู่มือ OB-GYN ปี 4 — ถามตอบ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;600;700&family=Noto+Sans+Thai:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --surface2: #f0ede6;
+    --border: #ddd9d0;
+    --teal: #2a7c6f;
+    --teal-light: #e8f4f1;
+    --teal-mid: #4a9d8e;
+    --accent: #c9622a;
+    --text: #1a1714;
+    --text-mid: #4a4540;
+    --text-muted: #8a8278;
+    --user-bg: #2a7c6f;
+    --user-text: #ffffff;
+    --ai-bg: #ffffff;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans Thai', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  header {
+    background: var(--teal);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(42,124,111,0.3);
+  }
+
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .header-icon {
+    width: 38px;
+    height: 38px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .header-text h1 {
+    font-family: 'Noto Serif Thai', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  .header-text p {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 2px;
+  }
+
+  .header-badge {
+    margin-left: auto;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.9);
+    font-size: 10.5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* API Key bar */
+  .api-bar {
+    background: #1d5a50;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .api-bar-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .api-bar label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    white-space: nowrap;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .api-bar input {
+    flex: 1;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: rgba(255,255,255,0.9);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .api-bar input::placeholder { color: rgba(255,255,255,0.35); }
+  .api-bar input:focus { border-color: rgba(255,255,255,0.5); }
+
+  .api-status {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .api-status.ok { color: #7fd9c8; }
+  .api-status.warn { color: #f5b97a; }
+
+  /* Main layout */
+  main {
+    flex: 1;
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    padding: 0 16px;
+  }
+
+  /* Chat area */
+  #chat {
+    flex: 1;
+    padding: 24px 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: calc(100vh - 220px);
+  }
+
+  /* Welcome card */
+  .welcome {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+  }
+
+  .welcome h2 {
+    font-family: 'Noto Serif Thai', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+
+  .welcome p {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .welcome-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    background: var(--teal-light);
+    border: 1px solid #c0e0da;
+    color: var(--teal);
+    font-size: 12.5px;
+    padding: 6px 13px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Noto Sans Thai', sans-serif;
+  }
+
+  .chip:hover {
+    background: var(--teal);
+    color: white;
+    border-color: var(--teal);
+    transform: translateY(-1px);
+  }
+
+  /* Messages */
+  .message {
+    display: flex;
+    gap: 12px;
+    animation: fadeUp 0.25s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .message.user { flex-direction: row-reverse; }
+
+  .avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .message.user .avatar {
+    background: var(--user-bg);
+  }
+
+  .message.ai .avatar {
+    background: var(--teal-light);
+    border: 1px solid #c0e0da;
+  }
+
+  .bubble {
+    max-width: 78%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .message.user .bubble {
+    background: var(--user-bg);
+    color: var(--user-text);
+    border-bottom-right-radius: 4px;
+  }
+
+  .message.ai .bubble {
+    background: var(--ai-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+    box-shadow: var(--shadow);
+  }
+
+  .bubble strong { color: var(--teal); font-weight: 600; }
+  .bubble hr { border: none; border-top: 1px solid var(--border); margin: 10px 0; }
+
+  /* typing indicator */
+  .typing-dots {
+    display: flex;
+    gap: 5px;
+    padding: 4px 0;
+  }
+
+  .typing-dots span {
+    width: 7px;
+    height: 7px;
+    background: var(--teal-mid);
+    border-radius: 50%;
+    animation: bounce 1.2s infinite;
+  }
+
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes bounce {
+    0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+    40% { transform: translateY(-6px); opacity: 1; }
+  }
+
+  /* Input area */
+  .input-area {
+    position: sticky;
+    bottom: 0;
+    background: linear-gradient(to bottom, transparent, var(--bg) 30%);
+    padding: 12px 0 20px;
+  }
+
+  .input-box {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 10px 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: border-color 0.2s;
+  }
+
+  .input-box:focus-within {
+    border-color: var(--teal);
+    box-shadow: 0 4px 20px rgba(42,124,111,0.15);
+  }
+
+  textarea {
+    flex: 1;
+    border: none;
+    outline: none;
+    resize: none;
+    font-family: 'Noto Sans Thai', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: transparent;
+    min-height: 24px;
+    max-height: 120px;
+    line-height: 1.6;
+  }
+
+  textarea::placeholder { color: var(--text-muted); }
+
+  button#send {
+    width: 38px;
+    height: 38px;
+    background: var(--teal);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+    color: white;
+  }
+
+  button#send:hover { background: #1d5a50; transform: scale(1.05); }
+  button#send:disabled { background: var(--border); cursor: not-allowed; transform: none; }
+
+  button#send svg { width: 18px; height: 18px; }
+
+  .input-hint {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+  /* Citation block */
+  .citation-block {
+    margin-top: 12px;
+    padding: 9px 13px;
+    background: #fffbf0;
+    border: 1px solid #e8d98a;
+    border-left: 3px solid #c9a80a;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cite-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #8a6f00;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .cite-body {
+    font-size: 12.5px;
+    color: #5a4a00;
+    line-height: 1.6;
+  }
+
+  /* Error */
+  .error-msg {
+    color: #c0392b;
+    font-size: 13px;
+    padding: 10px 14px;
+    background: #fdf2f0;
+    border: 1px solid #f5c6c0;
+    border-radius: 10px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-icon">🏥</div>
+    <div class="header-text">
+      <h1>คู่มือนิสิตแพทย์ปี 4 — สูติ-นรีเวช</h1>
+      <p>จุฬาลงกรณ์มหาวิทยาลัย · ปรับปรุง 23 พ.ค. 2569</p>
+    </div>
+    <span class="header-badge">✓ พร้อมใช้งาน</span>
+  </div>
+
+</header>
+
+<main>
+  <div id="chat">
+    <div class="welcome">
+      <h2>สวัสดีครับ 👋</h2>
+      <p>ถามอะไรเกี่ยวกับคู่มือการเรียนการสอนได้เลย เช่น กฎระเบียบ การประเมิน การอยู่เวร หรือข้อปฏิบัติต่างๆ — จะตอบจากข้อมูลในคู่มือเท่านั้น</p>
+      <div class="welcome-chips">
+        <span class="chip" onclick="ask(this)">อยู่เวรห้องคลอดต้องทำอะไรบ้าง?</span>
+        <span class="chip" onclick="ask(this)">การประเมินผลมีกี่ส่วน?</span>
+        <span class="chip" onclick="ask(this)">ส่งรายงานผู้ป่วยช้าเกิน 1 สัปดาห์เกิดอะไรขึ้น?</span>
+        <span class="chip" onclick="ask(this)">ต้องดูผ่าตัดอะไรบ้าง?</span>
+        <span class="chip" onclick="ask(this)">ถ้าโดนเข็มตำต้องทำอะไร?</span>
+        <span class="chip" onclick="ask(this)">แต่งกายอยู่เวรนอกเวลายังไง?</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="input-area">
+    <div class="input-box">
+      <textarea id="input" placeholder="พิมพ์คำถามเกี่ยวกับคู่มือ..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button id="send" onclick="sendMessage()" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+    <p class="input-hint">Enter ส่ง · Shift+Enter ขึ้นบรรทัดใหม่</p>
+  </div>
+</main>
+
+<script>
+const SYSTEM_PROMPT = `คุณคือผู้ช่วยตอบคำถามเกี่ยวกับคู่มือการเรียนการสอนสำหรับนิสิตแพทย์ชั้นปีที่ 4 ภาควิชาสูติศาสตร์-นรีเวชวิทยา คณะแพทยศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย (ปรับปรุง 23 พฤษภาคม 2569)
+
+กฎสำคัญ:
+- ตอบเฉพาะข้อมูลที่มีในคู่มือเท่านั้น
+- ถ้าไม่มีข้อมูลในคู่มือ ให้บอกตรงๆ ว่า "ไม่มีข้อมูลในคู่มือ"
+- ตอบเป็นภาษาไทย กระชับ ชัดเจน
+- ใช้ bullet points หรือ numbered list เมื่อเหมาะสม
+- **บังคับ**: ท้ายคำตอบทุกครั้ง ต้องมีส่วน "📌 อ้างอิงคู่มือ" ระบุ ข้อที่ และ หน้าที่ ที่ใช้ตอบ เช่น "ข้อ 11 (หน้า 9-10)" หรือ "หน้า 13 ส่วนการประเมิน" เพื่อให้ผู้ถามสามารถเปิดตรวจสอบในไฟล์ PDF ต้นฉบับได้
+- ถ้าอ้างอิงหลายข้อหรือหลายหน้า ให้ระบุครบทุกแหล่ง
+- ข้อมูล page number อ้างอิงจากหมายเลขหน้าในคู่มือ ดังนี้: หน้า 1-3=วัตถุประสงค์/รายวิชา, หน้า 4-12=รายละเอียดการเรียน/ปฏิบัติงาน (ข้อ 1-13), หน้า 13-15=การประเมิน, หน้า 16=หมายเหตุ, หน้า 18=ตารางสาย, หน้า 19-20=สถานที่, หน้า 21-25=ระเบียบการแต่งกาย, หน้า 26-29=ระเบียบ HIV/สภากาชาด, หน้า 31-35=แบบฟอร์ม CSA
+
+เนื้อหาคู่มือที่เกี่ยวข้อง:
+
+=== วัตถุประสงค์ ===
+นิสิตแพทย์ชั้นปีที่ 4 แบ่งกลุ่มเป็น 4 รุ่น รุ่นละ 10 สัปดาห์ รายวิชารวม 8 หน่วยกิต ได้แก่
+- 3000461 ทฤษฎีทางสูติศาสตร์-นรีเวชวิทยา (3 หน่วยกิต)
+- 3000463 สมรรถนะทางสูติศาสตร์-นรีเวชวิทยา 1 (3 หน่วยกิต)
+- 3000465 การปฏิบัติงานทางสูติศาสตร์-นรีเวช 1 (2 หน่วยกิต)
+
+=== การประเมินผล ===
+3000461: SBAs 70 คะแนน + MEQs 30 คะแนน
+- สอบ MEQ สัปดาห์ที่ 6 (40%)
+- สอบปรนัย 150 ข้อ สัปดาห์ที่ 10 (60%)
+
+3000463: OSCE 80 คะแนน + Short case 20 คะแนน + CTA (S/U)
+
+3000465: คะแนนจากอาจารย์ 50 คะแนน + คะแนนจาก resident (S/U) + ผลงาน 50 คะแนน
+- งานกลุ่ม (conference) 10 คะแนน
+- รายงานผู้ป่วย 40 คะแนน
+- Holistic 2 ราย (S/U)
+- RES 1 ราย (S/U)
+- บันทึกผ่าตัด (S/U)
+
+=== การอยู่เวรห้องคลอด (ข้อ 11) ===
+- เริ่มสัปดาห์ที่ 1
+- วันราชการ: 18.00-24.00 น.
+- วันหยุดราชการ: เวรเช้า 08.00-16.00 น. (รับเวร 7.30 น.) และเวรบ่าย 16.00-24.00 น. (รับเวร 15.30 น.)
+- มาสายต้องชดเชย 3 เท่าของเวลาที่สาย
+- ต้องแต่งกายด้วยชุดห้องคลอด (เสื้อคลุม หมวก mask รองเท้าที่จัดไว้) ห้ามใส่ชุด scrub ส่วนตัว
+- ต้อง attend ผู้ป่วยเจ็บครรภ์ (ประเภทสามัญและพิเศษ 2) อย่างน้อย 2 รายใน 10 สัปดาห์ (ช่วงละ 1 ราย) โดยเป็นรายปกติไม่เกิน 1 ราย
+- attend ร่วมกับนักศึกษาพยาบาลได้ ผู้ป่วย 1 รายมีนิสิต attend ได้ไม่เกิน 3 คน
+- ต้อง attend ด้วยตนเอง อย่างน้อย 3 ชั่วโมง และต้องได้รับอนุมัติจาก resident ก่อน
+- ต้องช่วยทำคลอดปกติ (เฉพาะผู้ป่วยที่ไม่ติดเชื้อ) อย่างน้อย 1 ราย
+- ต้องผ่านการประเมิน CTA และอาจารย์ลงนามใน logbook ก่อนจึงจะช่วยทำคลอดได้
+- ก่อนลงเวรส่งใบประเมิน CSA Form D ผ่าน ALPS ทุกครั้ง
+- ไม่อนุญาตให้ออกจากห้องคลอดในช่วงเวลาเวร ยกเว้นกรณีฉุกเฉิน
+
+=== การอยู่เวรฉุกเฉินนอกเวลาราชการ สูติ-นรีเวช (ข้อ 12) ===
+- เริ่มสัปดาห์ที่ 2
+- วันราชการ: 18.00-24.00 น.
+- วันหยุดราชการ: เวรเช้า 08.00-16.00 น. เวรบ่าย 16.00-24.00 น.
+- สถานที่พัก: ห้องพักแพทย์ประจำบ้าน ตึกภูมิสิริฯ ชั้น 17 โซน D
+- การแต่งกาย: ชุดนิสิต เสื้อกาวน์ ติดบัตร
+- ต้องอยู่ที่ห้องพักตลอดเวร
+- เมื่อมีปรึกษาจากหอผู้ป่วยหรือ ER ให้ออกไปศึกษาผู้ป่วยพร้อมกับ extern และ resident
+- ถ้ามีผ่าตัดฉุกเฉินน่าสนใจ (เช่น ectopic pregnancy, twisted ovarian cyst) ให้ตามดู
+- ช่วงที่ไม่ถูกตาม ให้ self-study
+- ก่อนลงเวรส่งใบประเมิน CSA Form D ผ่าน ALPS
+
+=== การปฏิบัติงานในหอผู้ป่วย (ข้อ 10) ===
+- ดูแลผู้ป่วยอย่างน้อย 8 ราย ใน 10 สัปดาห์ (ช่วงละ 4 ราย: สูติกรรม 2 + นรีเวช 2)
+- อนุญาตส่ง case หลังคลอดปกติเพียง 1 ราย
+- ส่ง Holistic ได้ช่วงละ 1 ราย รวม 2 ราย ใน 10 สัปดาห์
+- เขียน RES 1 ราย ในช่วง 5 สัปดาห์แรก
+- ผู้ป่วย 1 ราย มีนิสิตเขียนรายงานได้ไม่เกิน 3 คน
+- ต้องส่งรายงานภายใน 7 วันนับจากวันที่ผู้ป่วยนอนโรงพยาบาล
+- ถ้าส่งช้ากว่า 1 สัปดาห์ อาจารย์มีสิทธิไม่ตรวจ = 0 คะแนน (หรือถ้าตรวจให้ หัก 10 คะแนน)
+- Ward round กับ resident ทุกวัน เช้า 07.00-08.00 น. บ่าย 15.30-16.30 น.
+- Round ผู้ป่วยของตนเองตั้งแต่ 06.30 น.
+- ต้องดูแลผู้ป่วยที่ได้รับมอบหมายอย่างน้อยวันละ 1 ครั้ง ไม่เว้นวันหยุด
+
+=== ห้องผ่าตัด (ข้อ 9) ===
+- เริ่ม 08.30 น. ทุกวัน ยกเว้น พฤหัสบดี เริ่ม 09.00 น.
+- สถานที่: ตึกภูมิสิริฯ ชั้น 8 โซน A
+- ต้องเข้าช่วยผ่าตัดอย่างน้อย 1 ครั้งต่อสายปฏิบัติงาน
+- ต้องดู (observe) อย่างน้อยชนิดละ 1 ครั้งต่อสาย:
+  * LT C/S
+  * 1 ใน 3: D&C หรือ F&C / Tubal resection (postpartum) / Salpingectomy
+- บันทึกใน logbook (ALPS)
+- ไม่ส่งใบประเมินหรือจำนวนไม่ครบ อาจได้ F ในรายวิชา 3000465
+
+=== คลินิกฝากครรภ์ ANC (ข้อ 7) ===
+- สถานที่: ตึก ภปร ชั้น 10
+- ต้องขึ้นตรวจหลังเลิก lecture อย่างช้าที่สุด 09.30 น.
+- วันที่ไม่มี lecture ต้องขึ้นตรวจภายใน 09.00 น.
+- บันทึกใน ALPS: ผู้ป่วยทุกราย + Leopold maneuver (เฉพาะอายุครรภ์ ≥28 สัปดาห์ ถึง 3rd maneuver)
+- ส่งใบประเมิน CSA Form A ผ่าน ALPS
+
+=== คลินิกนรีเวชกรรม OPD (ข้อ 8) ===
+- สถานที่: ตึก ภปร ชั้น 9
+- ต้องขึ้นตรวจหลังเลิก lecture อย่างช้าที่สุด 09.30 น.
+- สัปดาห์ที่ 5, 8, 9 มีสอบ short case
+- บันทึก Pap smear หรือหัตถการอื่นใน ALPS
+- ส่งใบประเมิน CSA Form A และ Form L (short case)
+
+=== การสอนในหุ่น CTA (ข้อ 6) ===
+- เริ่มสัปดาห์ที่ 6
+- หัวข้อได้แก่: cervical biopsy, F&C, IUD, vacuum extraction, breech delivery, shoulder dystocia, MVA, amniotomy, manual removal of placenta ฯลฯ
+- Forceps extraction: ไม่มีสอนปฏิบัติในหุ่น แต่ต้องดูวิดีทัศน์และศึกษาด้วยตนเอง
+- ผู้ที่ไม่ผ่านการประเมิน CTA อาจได้ F ใน 3000463
+
+=== Conference (ข้อ 2) ===
+- สัปดาห์ที่ 6-9 เวลา 13.00-14.30 น.
+- ผู้ทำ conference ต้องเตรียมข้อสอบ post-test 5 ข้อ (MCQ 5 ตัวเลือก)
+- ต้องปรึกษาอาจารย์ล่วงหน้าไม่น้อยกว่า 2 สัปดาห์
+- ทุกคนทำ peer evaluation หลังเสร็จสิ้น
+
+=== Bed side teaching / PBL ห้องคลอด (ข้อ 4) ===
+- สัปดาห์ที่ 1-9 เวลา 09.30-12.00 น.
+- สถานที่: ห้องคลอด ตึกภูมิสิริฯ ชั้น 9 โซน A
+- หัวข้อ: labor management, partogram, Friedman curve, abnormal labor, augmentation, intrapartum fetal assessment, high-risk pregnancy
+
+=== Self-directed learning SDL (ข้อ 5) ===
+- สัปดาห์ที่ 3-9 บ่ายวันอังคาร 14.30-16.00 น.
+- หัวข้อ: history taking, antepartum surveillance, patient safety, contraception, ethics, counseling
+
+=== ประชุมวิชาการภาควิชา (ข้อ 13) ===
+- ทุกวันจันทร์ 08.00-09.00 น. สัปดาห์ที่ 1-10
+- ทุกคนต้องเข้าฟัง
+- เนื้อหา: Topic Review / Interesting case / M&M conference / Perinatal conference / Ethics conference
+
+=== กฎระเบียบทั่วไป ===
+- ลาได้ไม่เกิน 40 ชั่วโมงใน 10 สัปดาห์
+- ขาดเรียนโดยไม่ดำเนินการตามประกาศ อาจได้ F ทั้ง 3 รายวิชา
+- ไม่ติดต่ออาจารย์ล่วงหน้า (conference/bedside/SDL) ทั้งกลุ่มถูกหัก 1 คะแนน
+- บรรยาย: ลงชื่อใน 30 นาทีแรก ถ้าสายเกิน 30 นาที ถือว่าขาด
+- ห้ามลอกงาน/คัดลอกข้อความที่ตรวจจับโดย DocQMD ถือเป็นทุจริต → 0 คะแนน + อาจได้ F
+
+=== รายงานที่ต้องส่งครบ ===
+1. Holistic 2 ราย (ราย 1 ภายในสัปดาห์ที่ 5 / ราย 2 ภายในสัปดาห์ที่ 10)
+2. RES 1 ราย (ภายในสัปดาห์ที่ 5)
+3. รายงานผู้ป่วย อย่างน้อย 8 ราย
+4. รายงาน attend คลอด อย่างน้อย 2 ราย (ราย 1 ภายใน 5 สัปดาห์แรก / ราย 2 ภายินสัปดาห์ที่ 10)
+5. บันทึกเข้าช่วยผ่าตัด อย่างน้อย 2 ราย
+6. บันทึกสังเกตการณ์ผ่าตัดใน ALPS: LT C/S อย่างน้อย 2 ราย + 1 ใน 3 หัตถการที่กำหนด อย่างน้อย 2 ราย
+
+=== HIV Post-Exposure (กรณีโดนเข็มตำ/เลือดกระเด็น) ===
+ตามระเบียบสภากาชาดไทย พ.ศ.2557 และแนวปฏิบัติ:
+1. ล้างแผลด้วยน้ำและสบู่ทันที บีบเลือดออก ใส่ยาฆ่าเชื้อ
+2. ปรึกษาแพทย์โรคติดเชื้อหรืออายุรแพทย์เวร ER ทันที
+3. เจาะเลือดตรวจ anti-HIV, CBC, Cr, ALT, HBsAg, Anti-HBs, Anti-HCV ภายใน 24-48 ชั่วโมง
+4. ถ้าแพทย์สั่งยา oPEP ต้องเริ่มภายใน 48 ชั่วโมงหลังเกิดเหตุ (TDF/FTC 300/200 mg + DTG 50 mg วันละครั้ง)
+5. ทำ Incident report (Form A) ภายใน 7 วัน
+6. ติดตาม anti-HIV ที่ 1 เดือน, 3 เดือน, 6 เดือน (ถ้าติดเชื้อ HCV ร่วมด้วย)
+- ต้องเจาะเลือดภายใน 48 ชั่วโมง + รายงานอุบัติเหตุ จึงจะได้รับสวัสดิการจากสภากาชาดไทย
+- ถ้าไม่ดำเนินการตามขั้นตอน จะไม่ได้รับสวัสดิการ
+
+=== การแต่งกาย ===
+- เวลาราชการ: ชุดนิสิต เสื้อกาวน์ยาว ติดบัตร
+- เวรนอกเวลาราชการ: ชุดนิสิต + เสื้อกาวน์ยาว + ติดบัตร หรือ ชุดสครับ (ตามระเบียบ) + เสื้อกาวน์ยาวทับ + ติดบัตร
+- ห้องคลอด: ต้องเปลี่ยนเป็นชุดของห้องคลอด (เสื้อคลุม หมวก mask รองเท้า) ห้ามใส่ชุด scrub ส่วนตัว
+- ห้องผ่าตัด: ต้องเปลี่ยนชุดผ่าตัดและติดบัตร
+
+=== สถานที่สำคัญ ===
+- ห้องเรียน/ประชุม: ตึกอุปการเวชชกิจ ชั้น 6
+- คลินิกนรีเวช OPD: ตึก ภปร ชั้น 9
+- คลินิกฝากครรภ์ ANC: ตึก ภปร ชั้น 10
+- ห้องผ่าตัด: ตึกภูมิสิริฯ ชั้น 8 โซน A
+- ห้องคลอด: ตึกภูมิสิริฯ ชั้น 9 โซน A
+- หอผู้ป่วยสูติกรรม: ตึกภูมิสิริฯ ชั้น 17 โซน A / ชั้น 22
+- หอผู้ป่วยนรีเวช: ตึกภูมิสิริฯ ชั้น 17 โซน B / ชั้น 23
+- ห้องพักแพทย์เวร: ตึกภูมิสิริฯ ชั้น 17 โซน D`;
+
+let messages = [];
+let isLoading = false;
+
+const API_KEY = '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';
+const sendBtn = document.getElementById('send');
+const inputEl = document.getElementById('input');
+const chat = document.getElementById('chat');
+sendBtn.disabled = false;
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    if (!sendBtn.disabled && !isLoading) sendMessage();
+  }
+}
+
+function ask(chip) {
+  inputEl.value = chip.textContent;
+  autoResize(inputEl);
+  sendMessage();
+}
+
+function addMessage(role, text) {
+  const div = document.createElement('div');
+  div.className = `message ${role}`;
+  const avatar = role === 'user' ? '👤' : '🤖';
+  div.innerHTML = `
+    <div class="avatar">${avatar}</div>
+    <div class="bubble">${formatText(text)}</div>
+  `;
+  chat.appendChild(div);
+  div.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  return div;
+}
+
+function formatText(text) {
+  // Pull out citation block before other formatting
+  let citeHtml = '';
+  text = text.replace(/📌\s*อ้างอิงคู่มือ[:\s]*([\s\S]*)$/, (match, body) => {
+    citeHtml = `<div class="citation-block"><span class="cite-label">📌 อ้างอิงคู่มือ</span><span class="cite-body">${body.trim().replace(/\n/g, '<br>')}</span></div>`;
+    return '';
+  });
+  let html = text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n- /g, '\n• ')
+    .replace(/\n(\d+)\. /g, '\n$1. ')
+    .replace(/\n/g, '<br>');
+  return html + citeHtml;
+}
+
+function addTyping() {
+  const div = document.createElement('div');
+  div.className = 'message ai';
+  div.id = 'typing';
+  div.innerHTML = `
+    <div class="avatar">🤖</div>
+    <div class="bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>
+  `;
+  chat.appendChild(div);
+  div.scrollIntoView({ behavior: 'smooth', block: 'end' });
+}
+
+async function sendMessage() {
+  const text = inputEl.value.trim();
+  if (!text || isLoading) return;
+
+  const key = API_KEY;
+
+  inputEl.value = '';
+  autoResize(inputEl);
+  isLoading = true;
+  sendBtn.disabled = true;
+
+  messages.push({ role: 'user', content: text });
+  addMessage('user', text);
+  addTyping();
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': key,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1024,
+        system: SYSTEM_PROMPT,
+        messages: messages
+      })
+    });
+
+    const data = await res.json();
+    document.getElementById('typing')?.remove();
+
+    if (data.error) {
+      const errDiv = document.createElement('div');
+      errDiv.className = 'message ai';
+      errDiv.innerHTML = `<div class="avatar">🤖</div><div class="bubble error-msg">❌ ${data.error.message}</div>`;
+      chat.appendChild(errDiv);
+      messages.pop();
+    } else {
+      const reply = data.content[0].text;
+      messages.push({ role: 'assistant', content: reply });
+      addMessage('ai', reply);
+    }
+  } catch (err) {
+    document.getElementById('typing')?.remove();
+    const errDiv = document.createElement('div');
+    errDiv.className = 'message ai';
+    errDiv.innerHTML = `<div class="avatar">🤖</div><div class="bubble error-msg">❌ เกิดข้อผิดพลาด: ${err.message}</div>`;
+    chat.appendChild(errDiv);
+    messages.pop();
+  }
+
+  isLoading = false;
+  sendBtn.disabled = false;
+}
+</script>
+</body>
+</html>
